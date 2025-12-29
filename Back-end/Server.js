@@ -7,6 +7,7 @@ import Products from './models/products.js'
 import Wishlist from './models/wishlist.js';
 import Cart from './models/cart.js'
 import pendingOrder from './models/pendingOrder.js';
+import Messages from './models/messages.js'
 
 const app = express();
 const port = 3000;
@@ -195,7 +196,7 @@ app.post("/orderProduct", async (req, res) => {
     let userOrderProducts = await Products.find({
       id: { $in: req.body.PIDs }
     })
-    
+
     res.send(userOrderProducts)
 
   } catch (e) {
@@ -203,6 +204,64 @@ app.post("/orderProduct", async (req, res) => {
   }
 })
 
+
+
+app.post("/addProduct", async (req, res) => {
+
+  try {
+    let product = new Products({
+      id: uuidv4(),
+      title: req.body.title,
+      description: req.body.description,
+      category: req.body.category,
+      returnPolicy: req.body.returnPolicy,
+      price: req.body.price,
+      discountPercentage: req.body.discountPercentage,
+      rating: 0,
+      stock: req.body.stock,
+      sku: req.body.sku,
+      images: req.body.images,
+      thumbnail: req.body.thumbnail,
+    })
+
+    res.send(true)
+    await product.save()
+
+  } catch (e) {
+    console.log("Unable to Add Product ", e)
+  }
+
+})
+
+app.get("/getAllOrder", async (req, res) => {
+  try {
+    let orders = await pendingOrder.find()
+    res.send(orders)
+  } catch (e) {
+    console.log("Unable to fetch orders", e)
+  }
+})
+
+app.post("/userMessage", async (req, res)=>{
+  try{
+    let userMessage = new Messages(req.body)
+    await userMessage.save()
+    res.send({ status: true })
+    console.log("Message saved:", userMessage)
+  }catch(e){
+    res.send({ status: false })
+    console.log(e)
+  }
+})
+
+app.get("/getMessages", async (req, res)=>{
+  try{
+    let messages = await Messages.find()
+    res.send(messages)
+  }catch(e){
+    console.log("Unable to fetch all messages ", e)
+  }
+})
 
 app.listen(port, () => {
   console.log(`e-shop server in listening on port ${port}`);

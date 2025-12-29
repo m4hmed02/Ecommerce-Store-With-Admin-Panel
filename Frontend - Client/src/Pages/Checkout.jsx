@@ -10,11 +10,15 @@ const Checkout = () => {
 
     const navigate = useNavigate()
     const { id, qty } = useParams()
+
+    const pid = id
+    console.log(pid)
+
     const { user, loading } = useContext(UserContext)
     const [product, setproduct] = useState({})
     const [formData, setformData] = useState({
-        userID: user.userId,
-        productID: Number(id),
+        userID: "",
+        productID: String(pid),
         qty: Number(qty),
         name: "",
         email: "",
@@ -31,6 +35,17 @@ const Checkout = () => {
             navigate("/", { replace: true })
         }
     }, [loading, user])
+
+    useEffect(() => {
+        if (user && id) {
+            setformData(prev => ({
+                ...prev,
+                userID: user.userId,
+                productID: id,
+                qty: Number(qty) || 1
+            }))
+        }
+    }, [user, id, qty])
 
     useEffect(() => {
         let fetchProduct = async () => {

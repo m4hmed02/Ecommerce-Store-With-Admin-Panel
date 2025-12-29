@@ -2,10 +2,16 @@ import { Link } from "react-router-dom"
 
 const ProductsCard = (props) => {
   return (
-    <Link to={`/products/${props.id}`} className="text-black text-decoration-none">
-      <div className='shadow-sm w-full rounded-md p-2'>
+    <Link to={`/products/${props.id}`} className="text-black w-[30%] flex text-decoration-none">
+      <div className='shadow-sm  rounded-md p-2'>
 
-        <img src={props.image} alt="" />
+        <div className="w-full aspect-square overflow-hidden rounded-md">
+          <img
+            className="w-full h-full object-cover"
+            src={props.image}
+            alt=""
+          />
+        </div>
 
         <div className="textContent text-wrap">
           <div className="title font-bold">

@@ -2,9 +2,7 @@ import mongoose from "mongoose";
 
 const pendingOrderSchmea = new mongoose.Schema({
     userID: String,
-    productID: Number,
-    qty: Number,
-    productID: Number,
+    productID: String,
     qty: Number,
     name: String,
     email: String,

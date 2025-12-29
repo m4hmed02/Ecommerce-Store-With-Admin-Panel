@@ -166,7 +166,7 @@ const Home = () => {
           <span>
             Our
           </span>
-          <span className='custom-red'>
+          <span className='text-[#f7444e]'>
             Products
           </span>
         </div>

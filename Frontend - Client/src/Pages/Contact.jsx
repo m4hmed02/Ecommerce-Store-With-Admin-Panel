@@ -2,8 +2,95 @@ import phone from '../assets/phone.svg';
 import message from '../assets/message.svg';
 import Footer from '../Components/Footer';
 import Header from '../Components/Header';
+import { useState } from 'react';
+import { ToastContainer, toast, Bounce } from 'react-toastify';
 
 const Contact = () => {
+
+  const [userFrom, setuserForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: ""
+  })
+
+  const handleChange = (e) => {
+    const { name, value } = e.target
+
+    setuserForm({
+      ...userFrom,
+      [name]: value
+    })
+
+  }
+
+  const handleSubmit = async () => {
+
+    if (userFrom.name != "" || userFrom.email != "" || userFrom.phone != "" || userFrom.message != "") {
+
+      console.log(userFrom)
+
+      let res = await fetch("http://localhost:3000/userMessage", {
+        "method": "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(userFrom)
+      })
+
+      let messageSaved = await res.json()
+
+      if (messageSaved.status) {
+
+        toast.success('Message Sent!', {
+          position: "top-right",
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: false,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "light",
+          transition: Bounce,
+        });
+
+        
+        userFrom.name = ""
+        userFrom.email = ""
+        userFrom.phone = ""
+        userFrom.message = ""
+
+
+      } else {
+        toast.error('Unable To Send Message!', {
+          position: "top-right",
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: false,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "light",
+          transition: Bounce,
+        });
+
+      }
+
+    } else {
+      toast.error('All Fields Are Required!', {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "light",
+        transition: Bounce,
+      });
+    }
+
+  }
 
 
   return (
@@ -11,13 +98,6 @@ const Contact = () => {
       <Header />
 
       <main className="w-[80%] mx-auto my-10 px-4 md:px-0">
-
-        {/* Breadcrumb */}
-        <div className="flex gap-2 text-gray-500 text-sm mb-4">
-          <span>Home</span>
-          <span>/</span>
-          <span className="text-gray-900 font-medium">Contact</span>
-        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 py-5">
 
@@ -60,16 +140,25 @@ const Contact = () => {
                 <input
                   type="text"
                   placeholder="Your Name"
+                  name='name'
+                  value={userFrom.name}
+                  onChange={handleChange}
                   className="p-3 bg-gray-100 border border-gray-200 rounded focus:outline-none"
                 />
                 <input
                   type="text"
                   placeholder="Your Email"
+                  name='email'
+                  value={userFrom.email}
+                  onChange={handleChange}
                   className="p-3 bg-gray-100 border border-gray-200 rounded focus:outline-none"
                 />
                 <input
-                  type="text"
+                  type="number"
                   placeholder="Your Phone"
+                  name='phone'
+                  value={userFrom.phone}
+                  onChange={handleChange}
                   className="p-3 bg-gray-100 border border-gray-200 rounded focus:outline-none"
                 />
               </div>
@@ -77,12 +166,15 @@ const Contact = () => {
               <textarea
                 placeholder="Your Message"
                 rows="6"
+                name='message'
+                value={userFrom.message}
+                onChange={handleChange}
                 className="p-3 bg-gray-100 border border-gray-200 rounded focus:outline-none w-full"
               ></textarea>
 
               {/* Send Button */}
               <div className="flex justify-center sm:justify-end mt-2">
-                <button className="bg-[#f7444e] text-white px-6 py-2 rounded-md">
+                <button onClick={handleSubmit} className="bg-[#f7444e] text-white px-6 py-2 rounded-md cursor-pointer">
                   Send Message
                 </button>
               </div>
@@ -94,6 +186,21 @@ const Contact = () => {
       </main>
 
       <Footer />
+
+
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+        transition={Bounce}
+      />
     </div>
   );
 };

@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 const productSchema = new mongoose.Schema({
-  id: Number,
+  id: String,
   title: String,
   description: String,
   category: String,

@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const cartSchema = new mongoose.Schema({
     userID: String,
-    productID: Number,
+    productID: String,
 })
 
 export default mongoose.model("Cart", cartSchema)

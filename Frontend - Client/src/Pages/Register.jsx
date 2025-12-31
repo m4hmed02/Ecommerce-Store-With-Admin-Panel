@@ -47,7 +47,7 @@ const Register = () => {
 
             {/* Logo */}
             <div className="logo flex flex-col items-center gap-1">
-                <div className="text-5xl font-bold">
+                <div className="text-4xl sm:text-5xl font-bold">
                     <span className="text-[#f7444e]">e-</span>
                     <span>shop</span>
                 </div>
@@ -58,7 +58,7 @@ const Register = () => {
             </div>
 
             {/* Inputs */}
-            <div className="flex flex-col gap-2 w-1/4">
+            <div className="flex flex-col gap-2 w-[50%] sm:w-[30%] lg:w-1/4">
 
                 <input
                     ref={nameRef}
@@ -92,7 +92,7 @@ const Register = () => {
             {/* Button */}
             <button
                 onClick={handleRegisterUser}
-                className="w-1/4 p-5 bg-[#f7444e] text-white font-semibold rounded-md hover:bg-red-600 transition-colors"
+                className="w-fit sm:w-1/4 p-5 bg-[#f7444e] text-white font-semibold rounded-md hover:bg-red-600 transition-colors"
             >
                 Register
             </button>

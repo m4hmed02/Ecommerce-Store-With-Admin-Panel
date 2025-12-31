@@ -50,7 +50,7 @@ const Cart = () => {
 
             <main className='w-[80%] mx-auto flex flex-col gap-8 my-10'>
 
-                <section className="title flex items-center justify-center gap-2 text-5xl font-bold heading-font">
+                <section className="title flex items-center justify-center gap-2 text-3xl sm:text-5xl font-bold heading-font">
                     <span className='text-[#f7444e]'>
                         Your
                     </span>

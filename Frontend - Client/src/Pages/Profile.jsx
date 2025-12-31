@@ -32,7 +32,7 @@ const Profile = () => {
                     <img src="./profile.svg" alt="" />
                 </div>
 
-                <div className="textContent w-[25%] p-3 flex flex-col gap-2">
+                <div className="textContent sm:w-[25%] p-3 flex flex-col gap-2">
 
                     <div className="name">
                         <span className='font-medium'>User Name: </span>
@@ -52,7 +52,7 @@ const Profile = () => {
 
                 </div>
 
-                <button onClick={logoutHandler} className="bg-[#f7444e] w-[25%] rounded-sm cursor-pointer text-white p-3">
+                <button onClick={logoutHandler} className="bg-[#f7444e] w-fit sm:w-[25%] rounded-sm cursor-pointer text-white p-3">
                     Logout
                 </button>
 

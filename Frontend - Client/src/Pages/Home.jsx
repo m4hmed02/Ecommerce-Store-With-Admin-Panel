@@ -90,7 +90,7 @@ const Home = () => {
         <img className="w-full h-full object-cover" src={sliderbg} />
 
 
-        <div className="textContent w-[30%] flex flex-col gap-5 absolute top-[20%] left-[15%] ">
+        <div className="textContent w-[70%] lg:w-[30%] flex flex-col gap-5 absolute top-[5%] lg:top-[20%] left-[15%] ">
 
           <div className="flex flex-col heading-font">
             <span className='text-4xl font-bold text-[#f7444e]'>
@@ -101,7 +101,7 @@ const Home = () => {
             </span>
           </div>
 
-          <div className="content text-xl font-light ">
+          <div className="content text-lg sm:text-xl font-light ">
             Explicabo esse amet tempora quibusdam laudantium, laborum eaque magnam fugiat hic? Esse dicta aliquid error repudiandae earum suscipit fugiat molestias, veniam, vel architecto veritatis delectus repellat modi impedit sequi.
           </div>
 
@@ -117,11 +117,11 @@ const Home = () => {
       {/* this is why section */}
       <section className="why-section w-[80%] mx-auto p-5 my-20 flex flex-col gap-15">
 
-        <div className="title text-6xl font-medium text-center heading-font">
+        <div className="title text-5xl md:text-6xl font-medium text-center heading-font">
           Why Shop With Us
         </div>
 
-        <div className="cards flex gap-4">
+        <div className="cards w-full flex gap-4 flex-wrap justify-center items-center">
 
           <WhyCards name="Fast Delivery" disc="variations of passages of Lorem Ipsum available" icons="/icons/delivery.svg" />
           <WhyCards name="Free Shipping" disc="variations of passages of Lorem Ipsum available" icons="/icons/free.svg" />
@@ -132,7 +132,7 @@ const Home = () => {
       </section>
 
       {/* this is arival section */}
-      <section className="arival w-full my-20 bg-[#d4ced0] text-[#002c3e] overflow-hidden flex justify-center relative">
+      <section className="arival w-full my-20 bg-[#d4ced0] text-[#002c3e] overflow-hidden hidden lg:flex justify-center relative">
         <img
           src={cover2}
           alt=""
@@ -162,7 +162,7 @@ const Home = () => {
       {/* this is product section */}
       <section className="products w-[80%] mx-auto flex flex-col gap-10 my-20">
 
-        <div className="title flex items-center justify-center gap-2 text-5xl font-bold heading-font">
+        <div className="title flex items-center justify-center gap-2 text-4xl lg:text-5xl font-bold heading-font">
           <span>
             Our
           </span>
@@ -171,7 +171,7 @@ const Home = () => {
           </span>
         </div>
 
-        <div className="products w-[80%] mx-auto overflow-hidden flex flex-wrap gap-2 justify-center">
+        <div className="products w-[90%] lg:w-[80%] mx-auto overflow-hidden flex flex-wrap gap-2 justify-center">
 
           {productsList.slice(0, 15).map((item) => (
             <ProductsCard
@@ -191,18 +191,18 @@ const Home = () => {
 
       <section className="subscribeSection w-full my-20 bg-[#d4ced0] overflow-hidden flex flex-col gap-5 items-center p-[10%]">
 
-        <div className="title font-bold text-5xl text-[#002c3e] heading-font">
+        <div className="title font-bold text-4xl lg:text-5xl text-[#002c3e] heading-font text-center">
           Subscribe To Get Discount Offers
         </div>
 
 
-        <div className="disc text-lg text-white">
+        <div className="disc text-lg text-white text-center">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
         </div>
 
         <input className='w-[50%] rounded-full border p-3 ' type="email" placeholder='Enter Your Email' />
 
-        <button className='bg-[#f7444e] w-[25%] border-0 rounded-sm p-3 text-white text-md font-medium cursor-pointer'>
+        <button className='bg-[#f7444e] w-fit border-0 rounded-sm p-3 text-white text-md font-medium cursor-pointer'>
           SUBSCRIBE
         </button>
 
@@ -212,7 +212,7 @@ const Home = () => {
       {/* this is testmonial section */}
       <section className="testmonial w-[80%] mx-auto overflow-hidden flex flex-col gap-15 items-center my-20">
 
-        <div className="title font-bold text-6xl text-[#002c3e] heading-font">
+        <div className="title font-bold text-4xl lg:text-6xl text-center text-[#002c3e] heading-font">
           Customer's Testmonial
         </div>
 
@@ -241,7 +241,7 @@ const Home = () => {
 
           </div>
 
-          <div className="message fw-light fst-italic">
+          <div className="message fw-light fst-italic text-center">
             {t.message}
           </div>
 

@@ -11,7 +11,7 @@ const Header = () => {
                     <span>shop</span>
                 </div>
 
-                <div className="flex flex-row items-center gap-4">
+                <div className="md:flex flex-row items-center gap-4 hidden">
 
                     <Link to="/home" className="text-black text-decoration-none font-medium">Home</Link>
                     <Link to="/contact" className="text-black text-decoration-none font-medium">Contact</Link>

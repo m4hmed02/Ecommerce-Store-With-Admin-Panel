@@ -76,7 +76,7 @@ const AddProducts = () => {
     return (
         <div>
             <Header />
-            <main className='w-[50%] mx-auto'>
+            <main className='w-[90%] sm:w-[70%] lg:w-[50%] mx-auto'>
 
                 <div className="title flex items-center justify-center gap-2 text-5xl font-bold heading-font my-10">
                     <span>

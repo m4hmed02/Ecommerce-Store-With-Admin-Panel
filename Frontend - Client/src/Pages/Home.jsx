@@ -230,7 +230,7 @@ const Home = () => {
               {t.role}
             </div>
 
-            <div className="buttons text-white absolute top-[50%] translate-y-[-50%] flex justify-between w-100 px-3">
+            <div className="buttons text-white absolute top-[50%] translate-y-[-50%] flex justify-around sm:justify-between w-100 px-3">
 
               <img className='rounded-full cursor-pointer' src="./icons/leftArrow.svg" alt="" onClick={handleTestominalPrev}/>
               

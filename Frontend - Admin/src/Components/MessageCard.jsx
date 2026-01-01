@@ -2,7 +2,7 @@ import React from 'react'
 
 const MessageCard = (props) => {
     return (
-        <div className=' flex gap-2 shadow-md rounded-lg justify-center items-center p-5'>
+        <div className=' flex flex-col w-full sm:w-fit sm:flex-row gap-2 shadow-md rounded-lg justify-center items-center p-5'>
 
             <div className="image w-fit">
                 <img src="/profile.svg" alt="" />

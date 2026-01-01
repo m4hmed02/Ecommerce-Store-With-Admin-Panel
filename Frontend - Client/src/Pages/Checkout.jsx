@@ -142,7 +142,7 @@ const Checkout = () => {
 
             <Header />
 
-            <div className="mainContainer w-[80%] mx-auto my-15 flex gap-2">
+            <div className="mainContainer w-[95%] lg:w-[80%]  mx-auto my-15 flex flex-col sm:flex-row gap-2">
 
                 <div className="left w-full">
                     <img

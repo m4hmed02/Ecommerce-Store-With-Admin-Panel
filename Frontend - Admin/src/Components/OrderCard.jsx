@@ -4,9 +4,9 @@ const OrderCard = (props) => {
     { console.log(props.product, props.order) }
     
     return (
-        <div className='w-full flex gap-2 shadow-md rounded-sm justify-center items-center p-5'>
+        <div className='w-full flex flex-col sm:flex-row gap-2 shadow-md rounded-sm justify-center items-center p-5'>
 
-            <div className="image w-[25%]">
+            <div className="image w-[60%] sm:w-[25%]">
                 <img src={props.product?.thumbnail} alt="" />
             </div>
 

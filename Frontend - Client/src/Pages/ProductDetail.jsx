@@ -132,7 +132,7 @@ const ProductDetail = () => {
       <Header />
 
       {/* main Container */}
-      <div className="w-[70%] mx-auto gap-5 flex my-5">
+      <div className="w-[90%] lg:w-[70%] mx-auto gap-5 flex flex-col sm:flex-row my-5">
 
         {/* Left side */}
         <div className="left w-full flex flex-wrap justify-center  relative">

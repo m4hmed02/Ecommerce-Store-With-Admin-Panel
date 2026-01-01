@@ -25,7 +25,7 @@ const Home = () => {
 
             <section className="products w-[80%] mx-auto flex flex-col gap-10 my-20">
 
-                <div className="title flex items-center justify-center gap-2 text-5xl font-bold heading-font">
+                <div className="title flex items-center justify-center gap-2 text-4xl lg:text-5xl font-bold heading-font">
                     <span>
                         All
                     </span>
@@ -34,7 +34,7 @@ const Home = () => {
                     </span>
                 </div>
 
-                <div className="products w-[80%] mx-auto overflow-hidden flex flex-wrap gap-2">
+                <div className=" w-[90%] lg:w-[80%] mx-auto overflow-hidden flex flex-wrap gap-2 justify-center">
 
                     {productsList.map((item) => (
                         <ProductsCard

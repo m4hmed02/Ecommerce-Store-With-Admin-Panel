@@ -1,17 +1,45 @@
 import { Link } from "react-router-dom"
+import { useState } from "react"
+
 
 const Header = () => {
+    
+    const [open, setopen] = useState(false)
+
+    const handleClick = ()=>{
+        setopen(!open)
+    }
+
     return (
         <header className="text-font">
 
             <nav className="navbar w-full flex justify-evenly items-center p-5">
+                
 
-                <div className="logo text-3xl font-semibold">
+                <div className="hamburger inline-block sm:hidden">
+                    <img
+                        src="/icons/hamburger.svg" alt=""
+                        onClick={handleClick}
+                    />
+                </div>
+
+                <div className={`smallScreenNavigations gap-1 items-center bg-white w-full absolute top-18 z-10 rounded-b-xl py-3 ${open? "flex" : "hidden"} flex-col  sm:hidden`}
+                >
+
+                    <Link to="/" className="text-black text-decoration-none font-medium">Home</Link>
+                    <Link to="/addProduct" className="text-black text-decoration-none font-medium">Add Product</Link>
+                    <Link to="/orders" className="text-black text-decoration-none font-medium">Orders</Link>
+                    <Link to="/messages" className="text-black text-decoration-none font-medium">Messages</Link>
+
+                </div>
+
+
+                <div className="logo text-xl sm:text-3xl font-semibold">
                     <span className="text-[#f7444e]">e-</span>
                     <span>shop-admin</span>
                 </div>
 
-                <div className="flex flex-row items-center gap-4">
+                <div className="md:flex flex-row items-center gap-4 hidden">
 
                     <Link to="/" className="text-black text-decoration-none font-medium">Home</Link>
                     <Link to="/addProduct" className="text-black text-decoration-none font-medium">Add Product</Link>

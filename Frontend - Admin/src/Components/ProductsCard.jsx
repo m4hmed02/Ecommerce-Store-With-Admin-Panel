@@ -2,7 +2,7 @@ import { Link } from "react-router-dom"
 
 const ProductsCard = (props) => {
   return (
-    <div className='shadow-sm w-[30%] rounded-md p-2'>
+    <div className='shadow-sm w-[45%] lg:w-[30%]  rounded-md p-2'>
 
       <div className="w-full aspect-square overflow-hidden rounded-md">
         <img

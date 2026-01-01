@@ -45,9 +45,9 @@ const Footer = () => {
 
                         <div className="input flex flex-wrap justify-center gap-1">
 
-                            <input className="border p-2 w-[70%]" type="text" />
+                            <input className="border p-2 w-[50%]" type="text" />
 
-                            <button className="bg-[#f7444e] w-[30%] rounded-md text-white  p-2 border-0">Subscribe</button>
+                            <button className="bg-[#f7444e] w-fit rounded-md text-white  p-2 border-0">Subscribe</button>
                         </div>
 
                     </div>
